@@ -15,8 +15,6 @@
 // @match			https://www.hero-wars.com/*
 // @match			https://apps-1701433570146040.apps.fbsbx.com/*
 // @run-at			document-start
-// @downloadURL https://update.greasyfork.org/scripts/450693/HeroWarsHelper.user.js
-// @updateURL https://update.greasyfork.org/scripts/450693/HeroWarsHelper.meta.js
 // ==/UserScript==
 
 // Your actual script logic
@@ -2381,6 +2379,7 @@ async function checkChangeSend(sourceData, tempData) {
 			 * Disable spending divination cards
 			 * Отключить трату карт предсказаний
 			 */
+			HWHData.countPredictionCard  = 0;
 			if (call.name == 'dungeonEndBattle') {
 				if (call.args.isRaid) {
 					if (HWHData.countPredictionCard <= 0) {
