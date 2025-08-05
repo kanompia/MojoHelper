@@ -1,19 +1,16 @@
 // ==UserScript==
-// @name			HeroWarsHelper
-// @name:en			HeroWarsHelper
-// @name:ru			HeroWarsHelper
-// @namespace		HeroWarsHelper
-// @version			2.357
+// @name			MojoHelper
+// @name:en			MojoHelper
+// @namespace		MojoHelper
+// @version			1.0.0
 // @description		Automation of actions for the game Hero Wars
 // @description:en	Automation of actions for the game Hero Wars
-// @description:ru	Автоматизация действий для игры Хроники Хаоса
-// @author			ZingerY
-// @license 		Copyright ZingerY
+// @author			Mojo
+// @license 		Copyright Mojo
 // @homepage		https://zingery.ru/scripts/HeroWarsHelper.user.js
 // @icon			https://zingery.ru/scripts/VaultBoyIco16.ico
 // @icon64			https://zingery.ru/scripts/VaultBoyIco64.png
 // @match			https://www.hero-wars.com/*
-// @match			https://apps-1701433570146040.apps.fbsbx.com/*
 // @run-at			document-start
 // ==/UserScript==
 
@@ -24,14 +21,10 @@ console.log("🚀 Loaded main.js from local server");
 (function() {
 /**
  * Start script
- *
- * Стартуем скрипт
  */
 console.log('%cStart ' + GM_info.script.name + ', v' + GM_info.script.version + ' by ' + GM_info.script.author, 'color: red');
 /**
  * Script info
- *
- * Информация о скрипте
  */
 this.scriptInfo = (({name, version, author, homepage, lastModified}, updateUrl) =>
 	({name, version, author, homepage, lastModified, updateUrl}))
@@ -39,14 +32,10 @@ this.scriptInfo = (({name, version, author, homepage, lastModified}, updateUrl) 
 this.GM_info = GM_info;
 /**
  * Information for completing daily quests
- *
- * Информация для выполнения ежендевных квестов
- */
+  */
 const questsInfo = {};
 /**
  * Is the game data loaded
- *
- * Загружены ли данные игры
  */
 let isLoadGame = false;
 /**
@@ -92,6 +81,67 @@ this.isTimeBetweenNewDays = function () {
 function getUserInfo() {
 	return userInfo;
 }
+
+function debugTitanInfo() {
+	// Hook into Dungeon button action
+	const originalSend = window.Send;
+
+	window.Send = async function (json, pr) {
+		// Try to inspect if it's a dungeon-related call
+		if (json.includes("dungeon")) {
+			console.log("%c[🐛 Dungeon Call Detected]", "color: green");
+
+			// Optional: log full JSON being sent
+			console.log("Request:", JSON.parse(json));
+
+			// Wait for the response
+			const result = await originalSend.apply(this, arguments);
+
+			// Try to find titan data inside result
+			if (result && typeof result === "object") {
+				// Search for titan info heuristically
+				const titans = extractTitans(result);
+				if (titans.length > 0) {
+					console.log("🧙 Titan Data:");
+					titans.forEach(titan => {
+						console.log(`ID: ${titan.id} | Name: ${titan.name}`);
+					});
+				} else {
+					console.warn("⚠️ No Titan info found in response");
+				}
+			}
+
+			return result;
+		}
+
+		// Default for all other calls
+		return originalSend.apply(this, arguments);
+	};
+
+	function extractTitans(response) {
+		let titans = [];
+
+		const findTitans = (obj) => {
+			if (Array.isArray(obj)) {
+				obj.forEach(findTitans);
+			} else if (obj && typeof obj === "object") {
+				// Heuristic: look for Titan IDs and names
+				if (obj.hasOwnProperty("titanId") || obj.hasOwnProperty("titanName")) {
+					titans.push({
+						id: obj.titanId || obj.id || "?",
+						name: obj.titanName || obj.name || "Unknown",
+					});
+				}
+				Object.values(obj).forEach(findTitans);
+			}
+		};
+
+		findTitans(response);
+		return titans;
+	}
+};
+
+
 /**
  * Original methods for working with AJAX
  *
@@ -5917,9 +5967,10 @@ function executeDungeon(resolve, reject) {
         console.log("getTitanTeam(): Getting Titan team", type);
 		switch (type) {
 			case 'neutral':
-                //console.log("neutral:", titans.sort((a, b) => b.power - a.power).slice(0, 5).map(e => e.id));
-				//return titans.sort((a, b) => b.power - a.power).slice(0, 5).map(e => e.id);
-                return [4000, 4003, 4001, 4002, 4042];
+				//Mojo
+                console.log("neutral:", titans.sort((a, b) => b.power - a.power).slice(0, 5).map(e => e.id));
+				return titans.sort((a, b) => b.power - a.power).slice(0, 5).map(e => e.id);
+                //return [4000, 4003, 4001, 4002, 4042];
 			case 'water':
                 console.log("water:", titans.filter(e => e.id.toString().slice(2, 3) == '0').map(e => e.id));
 				return titans.filter(e => e.id.toString().slice(2, 3) == '0').map(e => e.id);
@@ -5941,6 +5992,7 @@ function executeDungeon(resolve, reject) {
 		titans.heroes = titans.heroes.filter(e => !titansStates[e]?.isDead);
 		return titans;
 	}
+
 
 	/**
 	 * Checking the floor
