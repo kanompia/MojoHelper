@@ -1,0 +1,122 @@
+{
+  "4000": {                 // Sigurd
+    "hp": 12901377,
+    "energy": 700,
+    "isDead": false,
+    "maxHp": 12901377
+  },
+  "4001": {                 // Nova
+    "hp": 7746415,
+    "energy": 903,
+    "isDead": false,
+    "maxHp": 7746415
+  },
+  "4002": {                 // Mairi
+    "hp": 10494652,
+    "energy": 200,
+    "isDead": false,
+    "maxHp": 10494652
+  },
+  "4003": {                 // Hyperion
+    "hp": 11834224,
+    "energy": 623,
+    "isDead": false,
+    "maxHp": 11834224
+  },
+  "4004": {                 // Tidus
+    "hp": 10536894,
+    "energy": 226,
+    "isDead": false,
+    "maxHp": 10536894
+  },
+  "4010": {                 // Moloch
+    "hp": 11700814,
+    "energy": 1000,
+    "isDead": false,
+    "maxHp": 11700814
+  },
+  "4011": {                 // Vulcun
+    "hp": 6593399,
+    "energy": 900,
+    "isDead": false,
+    "maxHp": 6593399
+  },
+  "4012": {                 // Ignis
+    "hp": 9305976,
+    "energy": 400,
+    "isDead": false,
+    "maxHp": 9305976
+  },
+  "4013": {                 // Araji
+    "hp": 7440332,
+    "energy": 800,
+    "isDead": false,
+    "maxHp": 7440332
+  },
+  "4014": {                 // Pyro
+    "hp": 9779058,
+    "energy": 600,
+    "isDead": false,
+    "maxHp": 9779058
+  },
+  "4020": {                 // Angus
+    "hp": 18372250,
+    "energy": 800,
+    "isDead": false,
+    "maxHp": 18372250
+  },
+  "4021": {                 // Sylva
+    "hp": 12855623,
+    "energy": 500,
+    "isDead": false,
+    "maxHp": 12855623
+  },
+  "4022": {                 // Avalon
+    "hp": 15678912,
+    "energy": 200,
+    "isDead": false,
+    "maxHp": 15678912
+  },
+  "4023": {                 // Eden
+    "hp": 15405533,
+    "energy": 400,
+    "isDead": false,
+    "maxHp": 15405533
+  },
+  "4024": {                 // Verdoc
+    "hp": 16146207,
+    "energy": 200,
+    "isDead": false,
+    "maxHp": 16146207
+  },
+  "4030": {
+    "hp": 16765878,
+    "energy": 0,
+    "isDead": false,
+    "maxHp": 16765878
+  },
+  "4033": {
+    "hp": 11762805,
+    "energy": 0,
+    "isDead": false,
+    "maxHp": 11762805
+  },
+  "4040": {
+    "hp": 13626139,
+    "energy": 0,
+    "isDead": false,
+    "maxHp": 13626139
+  },
+  "4042": {
+    "hp": 10791824,
+    "energy": 0,
+    "isDead": false,
+    "maxHp": 10791824
+  },
+  "4043": {
+    "hp": 10860190,
+    "energy": 0,
+    "isDead": false,
+    "maxHp": 10860190
+  }
+}
